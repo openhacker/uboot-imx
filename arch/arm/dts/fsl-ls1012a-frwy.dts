@@ -25,7 +25,7 @@
 	bus-num = <0>;
 	status = "okay";
 
-	qflash0: w25q16dw@0 {
+	qflash0: n25q128a11@0 {
 		#address-cells = <1>;
 		#size-cells = <1>;
 		compatible = "jedec,spi-nor";
