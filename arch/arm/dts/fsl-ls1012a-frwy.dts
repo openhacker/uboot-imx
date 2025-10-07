@@ -10,7 +10,7 @@
 #include "fsl-ls1012a.dtsi"
 
 / {
-	model = "FRWY-LS1012A Board";
+	model = "ISIDORE-LS1012A Board";
 
 	aliases {
 		spi0 = &qspi;
@@ -41,3 +41,46 @@
 &duart0 {
 	status = "okay";
 };
+
+// rename into a different isidore file?
+&pfe (
+        status = "okay";
+        ethernet@0 {
+		compatible = "fsl,pfe-gemac-port";
+		#address-cells = <1>;
+		#size-cells;
+		reg = < 0x0 >; /* GEM_ID */
+		fsl,gemac-bus-id = <0x0>; /* BUS_ID */
+		fsl,gemac-phy-id = <0x2>; /* PHY_ID */
+		fsl,mdio-mux-val = <0x0>;
+		local-mac-address = [00 1A 2B 3C 4D 5E];
+		phy-mode = "sgmii";
+		fsl,pfe-gemac-if-name = "eth0";
+		fsl,pfe-gemac-mode = <0x1B00>;
+
+		mdio@0 {
+			reg = <0x1>;
+			fsl,mdio-phy-mask = <0xFFFFFFF9>;
+		};
+	};
+        ethernet@1 {
+                compatible = "fsl,pfe-gemac-port";
+                #address-cells = <1>;
+                #size-cells;
+                reg = < 0x1 >; /* GEM_ID */
+                fsl,gemac-bus-id = <0x1>; /* BUS_ID */
+                fsl,gemac-phy-id = <0x1>; /* PHY_ID */
+                fsl,mdio-mux-val = <0x0>;
+                local-mac-address = [00 AA BB CC DD EE];
+                phy-mode = "sgmii";
+                fsl,pfe-gemac-if-name = "eth1";
+                fsl,pfe-gemac-mode = <0x1B00>;
+
+                mdio@0 {
+                        reg = <0x1>;
+                        fsl,mdio-phy-mask = <0xFFFFFFF9>;
+                };
+        };
+
+};
+
